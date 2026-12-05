@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "LeaderboardRecord": {
+      "title": "Leaderboard Record",
+      "description": "Participant exam score record for global real-time leaderboard synchronization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participant": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "participantNumber": { "type": "string", "minLength": 1, "maxLength": 200 }
+          }
+        },
+        "formationTrack": { "type": "string", "enum": ["umum", "cumlaude", "khusus"] },
+        "examMode": { "type": "string", "enum": ["latihan", "simulasi"] },
+        "totalScore": { "type": "number" },
+        "maxTotalScore": { "type": "number" },
+        "subtestScores": {
+          "type": "object",
+          "properties": {
+            "TWK": { "type": "number" },
+            "TIU": { "type": "number" },
+            "TKP": { "type": "number" }
+          }
+        },
+        "isPassedAll": { "type": "boolean" },
+        "timestamp": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when record was created" }
+      },
+      "required": [
+        "id",
+        "participant",
+        "formationTrack",
+        "examMode",
+        "totalScore",
+        "maxTotalScore",
+        "subtestScores",
+        "isPassedAll",
+        "timestamp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboardRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/LeaderboardRecord" },
+      "description": "Global real-time leaderboard exam records collection"
+    }
+  }
+}

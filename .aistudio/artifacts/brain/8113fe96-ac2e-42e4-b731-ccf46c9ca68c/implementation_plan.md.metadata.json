@@ -1,0 +1,6 @@
+{
+  "summary":  "Rencana arsitektur pemisahan total bank soal SKD CPNS ke folder publik yang dibaca secara runtime melalui fetch(), penggabungan 510 soal HOTS (142 TWK, 166 TIU termasuk figural SVG, dan 202 TKP) untuk membuka format resmi 110 soal CAT BKN, serta mesin validasi otomatis struktur JSON dan jumlah soal saat dimuat lengkap dengan antarmuka status pemuatan, pembaruan ulang, dan diagnostik kesalahan.",
+  "updatedAt":  "2026-12-03T17:16:57.737199008Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

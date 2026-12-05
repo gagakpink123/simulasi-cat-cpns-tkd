@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLeaderboardRecord(data) {
+      return data.keys().hasAll([
+               'id',
+               'participant',
+               'formationTrack',
+               'examMode',
+               'totalScore',
+               'maxTotalScore',
+               'subtestScores',
+               'isPassedAll',
+               'timestamp',
+               'createdAt'
+             ])
+          && data.keys().hasOnly([
+               'id',
+               'participant',
+               'formationTrack',
+               'examMode',
+               'totalScore',
+               'maxTotalScore',
+               'subtestScores',
+               'isPassedAll',
+               'timestamp',
+               'createdAt'
+             ])
+          && isValidId(data.id)
+          && data.participant is map
+          && data.participant.keys().hasAll(['name', 'participantNumber'])
+          && data.participant.keys().hasOnly(['name', 'participantNumber'])
+          && data.participant.name is string
+          && data.participant.name.size() > 0
+          && data.participant.name.size() <= 100
+          && data.participant.participantNumber is string
+          && data.participant.participantNumber.size() > 0
+          && data.participant.participantNumber.size() <= 200
+          && data.formationTrack in ['umum', 'cumlaude', 'khusus']
+          && data.examMode in ['latihan', 'simulasi']
+          && data.maxTotalScore is number
+          && data.maxTotalScore > 0
+          && data.maxTotalScore <= 550
+          && data.totalScore is number
+          && data.totalScore >= 0
+          && data.totalScore <= data.maxTotalScore
+          && data.subtestScores is map
+          && data.subtestScores.keys().hasAll(['TWK', 'TIU', 'TKP'])
+          && data.subtestScores.keys().hasOnly(['TWK', 'TIU', 'TKP'])
+          && data.subtestScores.TWK is number
+          && data.subtestScores.TWK >= 0
+          && data.subtestScores.TWK <= 150
+          && data.subtestScores.TIU is number
+          && data.subtestScores.TIU >= 0
+          && data.subtestScores.TIU <= 175
+          && data.subtestScores.TKP is number
+          && data.subtestScores.TKP >= 0
+          && data.subtestScores.TKP <= 225
+          && data.isPassedAll is bool
+          && data.timestamp is string
+          && data.timestamp.size() > 0
+          && data.timestamp.size() <= 64
+          && data.createdAt == request.time;
+    }
+
+    match /leaderboardRecords/{recordId} {
+      allow get: if isValidId(recordId);
+      allow list: if true;
+      allow create: if isValidId(recordId) && isValidLeaderboardRecord(request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}

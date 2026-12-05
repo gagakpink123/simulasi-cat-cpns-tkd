@@ -1,0 +1,6 @@
+{
+  "name": "Simulasi CAT BKN — SKD CPNS",
+  "description": "Aplikasi simulasi ujian Computer Assisted Test (CAT) SKD CPNS dengan antarmuka resmi bergaya BKN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
